@@ -9,17 +9,6 @@ import ProductCard from '@/components/ProductCard'
 import { allProducts } from '@/lib/products'
 
 const img = {
-  // HERO
-  heroDesktop1:
-    'https://img.magnific.com/free-photo/young-beautiful-sexy-woman-tropical-garden-summer-vacation-thailand-slim-skinny-tanned-body-little-black-dress-with-lace-natural-look-sensual-relaxed_285396-6239.jpg?t=st=1790668952~exp=1790672552~hmac=2063e122b694a1cb1746e4672409ac881ae495e37e3cffdc7b0655f7a08ae432&w=1480',
-  heroMobile1:
-    'https://india.indewild.com/cdn/shop/files/homepage_banner_perfume_mists_mb_640_x_840_1.jpg?v=1786434313',
-
-  heroDesktop2:
-    'https://img.magnific.com/free-photo/top-view-cup-tea-with-black-tea-dried-flowers-dark-brown-background-tea-fruit-water-color-breakfast-ceremony-photo_140725-160816.jpg?t=st=1790671871~exp=1790675471~hmac=6e11d1eb355b73745bc9b26e9c8ffee25d95a325c6c965cc7ec996f1eae58e2b&w=1480',
-  heroMobile2:
-    'https://india.indewild.com/cdn/shop/files/homepage_banner_perfume_mists_mb_640_x_840_2.jpg?v=1786938875',
-
   // BEST SELLERS
   mysteryBox:
     'https://india.indewild.com/cdn/shop/files/web_product_MSS_01.jpg?v=1766489292',
@@ -467,74 +456,21 @@ function HandmadeSection() {
 }
 
 export default function App() {
-  const [slide, setSlide] = useState(0)
   const [moodTab, setMoodTab] = useState<'HAIR CARE' | 'LIP CARE'>('HAIR CARE')
 
-  const heroSlides = [
-    img.heroDesktop1,
-    img.heroDesktop2,
-  ]
 
   return (
     <div className="min-h-screen bg-white text-ink">
       {/* header and announcement bar */}
       <Header />
 
-      {/* hero slideshow */}
-      <section className="relative">
-        <div className="relative w-full overflow-hidden">
-          {heroSlides.map((s, i) => (
-            <a
-              key={i}
-              href="#"
-              className={`block transition-opacity duration-700 ${i === slide ? 'opacity-100' : 'absolute inset-0 opacity-0'}`}
-            >
-              <img
-                src={s}
-                alt="Ayurvedic wellness"
-                className="h-[420px] w-full object-cover object-top md:h-[500px] lg:h-[560px]"
-              />
-            </a>
-          ))}
-
-          {/* arrows */}
-          <button
-            onClick={() => setSlide((slide + heroSlides.length - 1) % heroSlides.length)}
-            aria-label="Previous slide"
-            className="absolute left-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/70 text-ink backdrop-blur transition-all duration-200 hover:bg-white md:left-6 md:h-11 md:w-11"
-          >
-            <Icon
-              icon="solar:arrow-left-linear"
-              width="20"
-              height="20"
-            />
-          </button>
-
-          <button
-            onClick={() => setSlide((slide + 1) % heroSlides.length)}
-            aria-label="Next slide"
-            className="absolute right-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/70 text-ink backdrop-blur transition-all duration-200 hover:bg-white md:right-6 md:h-11 md:w-11"
-          >
-            <Icon
-              icon="solar:arrow-right-linear"
-              width="20"
-              height="20"
-            />
-          </button>
-
-          {/* dots */}
-          <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-2">
-            {heroSlides.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setSlide(i)}
-                aria-label={`View slide ${i + 1}`}
-                className={`h-2.5 w-2.5 rounded-full border border-ink/60 transition-colors ${i === slide ? 'bg-ink' : 'bg-transparent'}`}
-              />
-            ))}
-          </div>
-        </div>
-
+      {/* hero */}
+      <section className="relative w-full overflow-hidden bg-cream">
+        <img
+          src="/hero-banner.png"
+          alt="Yubhi Ayurveda — Glow Oxygluta and Yubhi Ayurveda products"
+          className="block h-[420px] w-full object-cover object-center md:h-[500px] lg:h-[560px]"
+        />
       </section>
 
       {/* best sellers */}
