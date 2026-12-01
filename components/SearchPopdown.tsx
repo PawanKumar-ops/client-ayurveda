@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { allProducts, slugify } from '@/lib/products'
+import { allProducts } from '@/lib/products'
 
 const KEYWORDS = [
   'heroes', 'heat hair', 'hair oil', 'hair mask', 'hair serum', 'scalp serum', 'shampoo', 'conditioner',
@@ -139,8 +139,8 @@ export default function SearchPopdown({ open, onClose }: { open: boolean; onClos
                             key={p.title}
                             role="option"
                             aria-selected={false}
-                            href={`/product?slug=${slugify(p.title)}`}
-                            onClick={(e) => { e.preventDefault(); go(`/product?slug=${slugify(p.title)}`) }}
+                            href={`/product?slug=${p.slug}`}
+                            onClick={(e) => { e.preventDefault(); go(`/product?slug=${p.slug}`) }}
                             className="group block max-w-[225px]"
                           >
                             <div className="aspect-square overflow-hidden rounded-[10px] bg-cream-soft">

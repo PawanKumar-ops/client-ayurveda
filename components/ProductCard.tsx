@@ -58,7 +58,7 @@ export default function ProductCard({ p, returnTo }: { p: Product; returnTo?: st
             src={p.img}
             alt={p.title}
             loading="lazy"
-            className="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+            className="aspect-square w-full bg-white object-contain transition-transform duration-700 group-hover:scale-[1.03]"
           />
         </a>
 

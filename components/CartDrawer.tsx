@@ -127,7 +127,7 @@ function SuggestionTile({ p }: { p: Product }) {
           src={p.img}
           alt={p.title}
           loading="lazy"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-contain"
         />
       </div>
 
@@ -237,7 +237,7 @@ export default function CartDrawer() {
                 <div key={i.title} className="border-t border-ink/15 py-6">
                   <div className="flex gap-5">
                     <div className="h-[70px] w-[70px] shrink-0 overflow-hidden bg-cream">
-                      <img src={i.img} alt="" className="h-full w-full object-cover" />
+                      <img src={i.img} alt="" className="h-full w-full object-contain" />
                     </div>
                     <div className="min-w-0 flex-1">
                       <h3 className="text-[14px] font-medium leading-snug text-green-dark">{i.title}</h3>

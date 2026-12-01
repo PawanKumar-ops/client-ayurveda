@@ -79,8 +79,8 @@ export default function Header() {
                 </button>
       
                 {/* logo */}
-                <a href="#" onClick={onLogo} className="shrink-0 select-none font-serif-display text-[26px] font-normal italic tracking-tight md:text-[30px]">
-                  yubhi ayurveda
+                <a href="#" onClick={onLogo} className="shrink-0 select-none" aria-label="Yubhi Ayurveda home">
+                  <img src="/logo.png" alt="Yubhi Ayurveda" className="h-14 w-auto md:h-16" />
                 </a>
       
                 {/* right icons */}

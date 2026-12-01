@@ -1,4 +1,4 @@
-import { allProducts } from '@/lib/products'
+import { allProducts, variantTitle } from '@/lib/products'
 import { publicImageSrc } from '@/lib/order-types'
 
 export const SHIPPING_FEE = 199
@@ -6,7 +6,12 @@ export const FREE_SHIPPING_AT = 999
 export const SHIPPING_METHOD = 'Standard'
 
 const toNum = (s?: string) => Number((s ?? '').replace(/[^\d.]/g, '')) || 0
-const catalog = new Map(allProducts.map((p) => [p.title, p]))
+const catalog = new Map(
+  allProducts.flatMap((p) => [
+    [p.title, p] as const,
+    ...(p.variants ?? []).map((v) => [variantTitle(p, v.label), { ...p, title: variantTitle(p, v.label), price: v.price }] as const),
+  ]),
+)
 
 /** Prices are always taken from the catalog on the server, never from the client. */
 export function priceCart(items: { title: string; qty: number }[]) {

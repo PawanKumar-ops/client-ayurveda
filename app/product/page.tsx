@@ -12,7 +12,7 @@ import {
   findProduct,
   lifestyleShots,
   productDetails,
-  slugify,
+  variantTitle,
 } from '@/lib/products'
 
 const toNum = (s: string) => Number(s.replace(/[^\d.]/g, '')) || 0
@@ -29,6 +29,7 @@ function ProductDetail() {
   const [active, setActive] = useState(0)
   const [more, setMore] = useState(false)
   const [qty, setQty] = useState(1)
+  const [variantIdx, setVariantIdx] = useState(0)
   const [gift, setGift] = useState(false)
   const [openInfo, setOpenInfo] = useState<number | null>(null)
   const [infoOpen, setInfoOpen] = useState(false)
@@ -49,12 +50,14 @@ function ProductDetail() {
   }
 
   const d = productDetails(p)
+  const variant = p.variants?.[variantIdx] ?? p.variants?.[0]
+  const price = variant?.price ?? p.price
   const images = p.images?.length
   ? p.images
   : [p.img]
   const go = (dir: number) => setActive((a) => (a + dir + images.length) % images.length)
   const save =
-  p.old && toNum(p.old) > toNum(p.price)
+  !variant && p.old && toNum(p.old) > toNum(p.price)
     ? Math.round((1 - toNum(p.price) / toNum(p.old)) * 100)
     : 0
   const recs = (() => {
@@ -89,7 +92,7 @@ function ProductDetail() {
     return list
   })()
   const addToCart = () => {
-    for (let i = 0; i < qty; i++) add({ title: p.title, price: p.price, old: p.old, img: p.img, category: p.category })
+    for (let i = 0; i < qty; i++) add(variant ? { title: variantTitle(p, variant.label), price: variant.price, img: p.img, category: p.category } : { title: p.title, price: p.price, old: p.old, img: p.img, category: p.category })
     if (gift) add({ title: 'Festive Giftbox', price: '₹299', img: allProducts[0].img })
   }
 
@@ -118,7 +121,7 @@ function ProductDetail() {
                     className={`aspect-square w-[72px] shrink-0 overflow-hidden rounded-xl bg-cream-soft ring-offset-2 transition-all duration-300 md:w-[72px] ${i === active ? 'ring-2 ring-accent' : 'opacity-55 hover:opacity-100'
                       }`}
                   >
-                    <img src={src} alt="" className="h-full w-full object-cover" />
+                    <img src={src} alt="" className="h-full w-full object-contain" />
                   </button>
                 ))}
               </div>
@@ -136,7 +139,7 @@ function ProductDetail() {
                     src={src}
                     alt={i === active ? p.title : ''}
                     aria-hidden={i !== active}
-                    className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${i === active ? 'scale-100 opacity-100' : 'scale-[1.04] opacity-0'
+                    className={`absolute inset-0 h-full w-full object-contain transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${i === active ? 'scale-100 opacity-100' : 'scale-[1.04] opacity-0'
                       }`}
                   />
                 ))}
@@ -193,8 +196,8 @@ function ProductDetail() {
             <p className="mt-2 text-[16px] italic text-ink/85">{p.desc}</p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <span className="text-[20px] font-medium text-green">{p.price}</span>
-              {p.old && <span className="text-[18px] text-ink/50 line-through">MRP {p.old}</span>}
+              <span key={price} className="animate-[fadeIn_.25s_ease] text-[20px] font-medium text-green">{price}</span>
+              {!variant && p.old && <span className="text-[18px] text-ink/50 line-through">MRP {p.old}</span>}
               {save > 0 && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-1 text-[12px] font-semibold text-white">
                   <Icon icon="solar:tag-bold" width="12" /> SAVE {save}%
@@ -229,10 +232,55 @@ function ProductDetail() {
               </button>
             </div>
 
-            <p className="mt-8 text-[15px] font-semibold">Size: <span className="ml-1">{d.size}</span></p>
-            <button className="mt-3 rounded-full border border-accent bg-cream-soft px-6 py-2.5 text-[13px] font-semibold uppercase">
-              {d.size}
-            </button>
+            {p.variants?.length ? (
+              <fieldset className="mt-8">
+                <legend className="text-[15px] font-semibold">
+                  Choose option: <span className="ml-1 font-normal text-ink/75">{variant?.label}</span>
+                </legend>
+                <div role="radiogroup" className="mt-3 grid grid-cols-2 gap-2.5">
+                  {p.variants.map((v, i) => {
+                    const selected = v === variant
+                    const diff = toNum(p.variants![0].price) - toNum(v.price)
+                    return (
+                      <button
+                        key={v.label}
+                        type="button"
+                        role="radio"
+                        aria-checked={selected}
+                        onClick={() => setVariantIdx(i)}
+                        className={`group relative flex min-h-[78px] flex-col items-start justify-center rounded-2xl border px-4 py-3 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green/40 ${
+                          selected
+                            ? 'border-green bg-green/[0.06] shadow-[0_0_0_1px_var(--color-green,#24382d)]'
+                            : 'border-ink/15 bg-white hover:-translate-y-0.5 hover:border-ink/40 hover:shadow-sm'
+                        }`}
+                      >
+                        <span
+                          className={`absolute right-3 top-3 flex h-[18px] w-[18px] items-center justify-center rounded-full border transition-colors ${
+                            selected ? 'border-green bg-green text-white' : 'border-ink/25 text-transparent'
+                          }`}
+                        >
+                          <Icon icon="solar:check-read-linear" width="12" />
+                        </span>
+                        <span className="pr-6 text-[14px] font-semibold leading-tight">{v.label}</span>
+                        <span className="mt-1 text-[15px] font-medium text-green">{v.price}</span>
+                        {v.note ? (
+                          <span className="mt-1.5 rounded-full bg-cream px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink/70">{v.note}</span>
+                        ) : diff > 0 ? (
+                          <span className="mt-1.5 text-[11px] text-ink/55">₹{diff.toLocaleString('en-IN')} less</span>
+                        ) : null}
+                      </button>
+                    )
+                  })}
+                </div>
+              </fieldset>
+            ) : (
+              <>
+                <p className="mt-8 text-[15px] font-semibold">Size: <span className="ml-1">{d.size}</span></p>
+                <button className="mt-3 rounded-full border border-accent bg-cream-soft px-6 py-2.5 text-[13px] font-semibold uppercase">
+                  {d.size}
+                </button>
+              </>
+            )}
 
             <div className="mt-4 flex gap-2.5">
               <label className="relative">
@@ -272,8 +320,8 @@ function ProductDetail() {
                 <div className="no-scrollbar mt-2 flex snap-x gap-3 overflow-x-auto">
                   {recs.map((r) => (
                     <div key={r.title} className="flex w-[85%] shrink-0 snap-start items-center gap-3 rounded-md border border-ink/10 p-2 sm:w-[48%]">
-                      <a href={`/product?slug=${slugify(r.title)}`} onClick={link(`/product?slug=${slugify(r.title)}`)} className="flex min-w-0 flex-1 items-center gap-3">
-                        <img src={r.img} alt={r.title} className="h-14 w-14 shrink-0 rounded object-cover" />
+                      <a href={`/product?slug=${r.slug}`} onClick={link(`/product?slug=${r.slug}`)} className="flex min-w-0 flex-1 items-center gap-3">
+                        <img src={r.img} alt={r.title} className="h-14 w-14 shrink-0 rounded bg-white object-contain" />
                         <span className="min-w-0">
                           <span className="block truncate text-[13px] font-medium">{r.title}</span>
                           <span className="text-[12px]">{r.price} {r.old && <span className="text-ink/45 line-through">{r.old}</span>}</span>

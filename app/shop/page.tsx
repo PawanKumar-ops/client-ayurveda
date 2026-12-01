@@ -8,6 +8,7 @@ import Footer from '@/components/Footer'
 import CartDrawer from '@/components/CartDrawer'
 import ProductCard from '@/components/ProductCard'
 import { allProducts as products } from '@/lib/products'
+import { pageRange } from '@/lib/pagination'
 
 const PER_PAGE = 8
 const sorts = ['Featured', 'Price: Low to High', 'Price: High to Low', 'A – Z'] as const
@@ -127,7 +128,7 @@ function ShopContent() {
 
         {/* pagination */}
         {pages > 1 && (
-          <nav aria-label="Pagination" className="mt-14 flex items-center justify-center gap-2">
+          <nav aria-label="Pagination" className="mt-14 flex items-center justify-center gap-1.5 sm:gap-2">
             <button
               onClick={() => goTo(cur - 1)}
               disabled={cur === 1}
@@ -136,12 +137,12 @@ function ShopContent() {
             >
               <Icon icon="solar:arrow-left-linear" width="18" />
             </button>
-            {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
+            {pageRange(cur, pages).map((n, i, arr) => (
               <button
                 key={n}
                 onClick={() => goTo(n)}
                 aria-current={n === cur ? 'page' : undefined}
-                className={`h-10 min-w-10 rounded-full px-3 text-[13px] font-medium transition-colors ${
+                className={`${n !== cur && (i === 0 || i === arr.length - 1) && arr.length > 3 ? 'hidden sm:inline-block ' : ''}h-10 min-w-10 rounded-full px-3 text-[13px] font-medium transition-colors ${
                   n === cur ? 'bg-ink text-white' : 'text-ink hover:bg-cream'
                 }`}
               >

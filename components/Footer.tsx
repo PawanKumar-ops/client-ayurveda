@@ -44,7 +44,7 @@ export default function Footer() {
           <div className="grid grid-cols-1 gap-10 md:grid-cols-5">
             {/* brand */}
             <div className="md:col-span-2">
-              <div className="font-serif-display text-3xl italic">yubhi ayurveda</div>
+              <div className="inline-flex rounded-2xl bg-cream p-3"><img src="/logo.png" alt="Yubhi Ayurveda" className="h-24 w-auto" /></div>
               <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-cream/70">
                 A conscious beauty ecosystem founded by @DiipaKhosla. Available worldwide.
               </p>
