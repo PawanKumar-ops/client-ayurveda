@@ -332,6 +332,140 @@ function FAQ() {
 
 /* ---------------------------------- app ----------------------------------- */
 
+const isDerma = (t: string) => /oxygluta/i.test(t)
+const isHandmade = (t: string) => /powder|fairness cream/i.test(t)
+
+const dermaProducts = allProducts.filter((p) => isDerma(p.title))
+const naturalProducts = allProducts.filter((p) => !isDerma(p.title) && !isHandmade(p.title))
+const handmadeProducts = allProducts.filter((p) => !isDerma(p.title) && isHandmade(p.title))
+
+function Eyebrow({ children, light }: { children: React.ReactNode; light?: boolean }) {
+  return (
+    <p className={`flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] ${light ? 'text-white/70' : 'text-green'}`}>
+      <span className={`h-px w-8 ${light ? 'bg-white/40' : 'bg-green/40'}`} />
+      {children}
+    </p>
+  )
+}
+
+function DermaSection() {
+  const actives = ['Glutathione', 'Vitamin C', 'Retinol', 'Salicylic Acid', 'Collagen']
+  return (
+    <section className="px-3 py-8 md:px-6 md:py-12">
+      <div className="mx-auto max-w-[1400px] rounded-[24px] bg-green p-5 text-white md:p-10">
+        <div className="mb-7 flex flex-col gap-5 md:mb-9 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex max-w-xl flex-col gap-3">
+            <Eyebrow light>Derma Science · Oxygluta</Eyebrow>
+            <h2 className="font-serif-display text-3xl font-light leading-tight md:text-[38px]">
+              Clinical actives, <em className="text-white/75">gentle results.</em>
+            </h2>
+            <div className="flex flex-wrap gap-1.5">
+              {actives.map((a) => (
+                <span key={a} className="rounded-full border border-white/20 px-3 py-1 text-[10px] tracking-[0.08em] text-white/80">
+                  {a}
+                </span>
+              ))}
+            </div>
+          </div>
+          <a href="/shop" className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-white px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.15em] text-green transition-colors hover:bg-cream lg:self-auto">
+            Shop Derma <Icon icon="solar:arrow-right-linear" width="15" height="15" />
+          </a>
+        </div>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+          {dermaProducts.slice(0, 4).map((p) => (
+            <div key={p.id} className="rounded-2xl bg-white p-2.5 text-ink md:p-3">
+              <ProductCard p={p} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function NaturalSection() {
+  return (
+    <section className="py-10 md:py-14">
+      <div className="relative mx-3 overflow-hidden rounded-[28px] md:mx-6">
+        <img src={img.ritualBanner} alt="Natural Ayurvedic ingredients" className="h-[440px] w-full object-cover md:h-[520px]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
+        <div className="absolute inset-x-0 top-0 flex flex-col items-center gap-5 px-6 pt-14 text-center text-white md:pt-20">
+          <Eyebrow light>Rooted in Nature</Eyebrow>
+          <h2 className="font-serif-display text-4xl font-light leading-tight md:text-[56px]">
+            Pure botanicals, <em>naturally</em> yours
+          </h2>
+          <p className="max-w-lg text-[14px] leading-relaxed text-white/80">
+            Time-honoured Ayurvedic herbs blended into everyday rituals for hair, skin and inner wellness.
+          </p>
+        </div>
+      </div>
+      <div className="relative z-10 mx-auto -mt-44 max-w-[1300px] px-6 md:-mt-48 md:px-12">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+          {naturalProducts.slice(0, 4).map((p) => (
+            <div key={p.id} className="rounded-2xl bg-white p-3 border border-[#e2e2e2ec] md:p-4">
+              <ProductCard p={p} />
+            </div>
+          ))}
+        </div>
+        <div className="mt-10 flex justify-center">
+          <a href="/shop" className="rounded-full border border-ink/25 px-8 py-3 text-[11px] font-semibold uppercase tracking-[0.15em] transition-colors hover:border-green hover:bg-green hover:text-white">
+            Shop Natural Range
+          </a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function HandmadeSection() {
+  const steps = [
+    { icon: 'solar:leaf-linear', t: 'Hand-picked herbs', d: 'Sourced fresh from trusted growers.' },
+    { icon: 'solar:hand-heart-linear', t: 'Slow, small batches', d: 'Ground and blended by hand.' },
+    { icon: 'solar:box-linear', t: 'Packed with care', d: 'Sealed fresh for every order.' },
+  ]
+  return (
+    <section className="bg-cream px-4 py-16 md:px-8 md:py-24">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div className="flex flex-col gap-7 lg:sticky lg:top-28 lg:self-start">
+          <Eyebrow>Handmade · Small Batch</Eyebrow>
+          <h2 className="font-serif-display text-4xl font-light leading-[1.05] md:text-[52px]">
+            Made by hand,
+            <br />
+            <em className="text-green">the slow way.</em>
+          </h2>
+          <p className="max-w-md text-[14px] leading-relaxed text-ink/65">
+            Traditional recipes prepared in small batches, the way Ayurveda intended — honest, fresh and full of care.
+          </p>
+          <ul className="flex flex-col divide-y divide-green/15 border-y border-green/15">
+            {steps.map((s, i) => (
+              <li key={s.t} className="flex items-center gap-5 py-4">
+                <span className="font-serif-display text-sm italic text-ink/40">0{i + 1}</span>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-green">
+                  <Icon icon={s.icon} width="18" height="18" />
+                </span>
+                <div>
+                  <p className="text-[14px] font-medium text-ink">{s.t}</p>
+                  <p className="text-[12px] text-ink/55">{s.d}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div>
+            <a href="/shop"><YellowButton>Shop Handmade</YellowButton></a>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 gap-4 md:gap-6">
+          {handmadeProducts.slice(0, 4).map((p, i) => (
+            <div key={p.id} className={i % 2 === 1 ? 'md:mt-14' : ''}>
+              <ProductCard p={p} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export default function App() {
   const [slide, setSlide] = useState(0)
   const [moodTab, setMoodTab] = useState<'HAIR CARE' | 'LIP CARE'>('HAIR CARE')
@@ -449,6 +583,11 @@ export default function App() {
       </section>
 
       {/* shop the look gallery */}
+      {/* collections: derma, natural, handmade */}
+      <DermaSection />
+      <NaturalSection />
+      <HandmadeSection />
+
       <section className="px-2 py-4 md:px-4 md:py-6">
         <div className="flex gap-2 overflow-x-auto no-scrollbar md:gap-3">
           {galleryImages.map((img, i) => (
