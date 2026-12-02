@@ -17,10 +17,9 @@ const STATES = [
 ]
 
 const METHODS = [
-  { id: 'standard', label: 'Standard', note: 'Delivered in 4–6 business days', price: 199 },
+  { id: 'standard', label: 'Standard', note: 'Delivered in 4–6 business days', price: 0 },
 ] as const
 
-const FREE_SHIPPING_AT = 999
 const COD_FEE = 0
 
 type Addr = {
@@ -226,7 +225,7 @@ export default function CheckoutPage() {
     const subtotal = cart.subtotal
     const m = METHODS.find((x) => x.id === method)!
     const shipping = m.price
-    const shipDiscount = method === 'standard' && subtotal >= FREE_SHIPPING_AT ? shipping : 0
+    const shipDiscount = 0
     return {
       subtotal, shipping, shipDiscount,
       shipLabel: m.label,
@@ -449,7 +448,7 @@ export default function CheckoutPage() {
               >
                 <div className="flex flex-col gap-2">
                   {METHODS.map((o) => {
-                    const free = o.id === 'standard' && totals.subtotal >= FREE_SHIPPING_AT
+                    const free = true
                     return (
                       <button
                         key={o.id}
@@ -467,11 +466,6 @@ export default function CheckoutPage() {
                       </button>
                     )
                   })}
-                  {totals.subtotal < FREE_SHIPPING_AT && (
-                    <p className="text-[13px] text-ink/70">
-                      Add {inr(FREE_SHIPPING_AT - totals.subtotal)} more for free standard shipping.
-                    </p>
-                  )}
                 </div>
                 <button onClick={() => go(3)} className="mt-6 h-12 w-full bg-ink text-[14px] font-medium text-white transition-colors hover:bg-green-dark sm:w-[240px]">
                   Continue

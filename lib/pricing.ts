@@ -1,8 +1,7 @@
 import { allProducts, variantTitle } from '@/lib/products'
 import { publicImageSrc } from '@/lib/order-types'
 
-export const SHIPPING_FEE = 199
-export const FREE_SHIPPING_AT = 999
+export const SHIPPING_FEE = 0
 export const SHIPPING_METHOD = 'Standard'
 
 const toNum = (s?: string) => Number((s ?? '').replace(/[^\d.]/g, '')) || 0
@@ -21,6 +20,6 @@ export function priceCart(items: { title: string; qty: number }[]) {
     return { title: p.title, img: publicImageSrc(p.img), price: toNum(p.price), qty: i.qty }
   })
   const subtotal = lines.reduce((a, l) => a + l.price * l.qty, 0)
-  const shipping = subtotal >= FREE_SHIPPING_AT ? 0 : SHIPPING_FEE
+  const shipping = SHIPPING_FEE
   return { lines, subtotal, shipping, discount: 0, total: subtotal + shipping }
 }

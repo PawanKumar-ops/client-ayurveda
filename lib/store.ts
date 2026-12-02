@@ -67,7 +67,7 @@ function seed(): State {
     }
     const subtotal = items.reduce((a, x) => a + x.price * x.qty, 0)
     const express = rnd() > 0.75
-    const shipping = express ? 149 : subtotal >= 999 ? 0 : 79
+    const shipping = 0
     const discount = rnd() > 0.8 ? Math.round(subtotal * 0.1) : 0
     const daysAgo = Math.floor(Math.pow(rnd(), 1.15) * 180)
     const d = new Date(Date.now() - daysAgo * 864e5 - Math.floor(rnd() * 864e5 * 0.9))
