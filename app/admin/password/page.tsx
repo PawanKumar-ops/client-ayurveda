@@ -2,11 +2,12 @@
 
 import { useState } from 'react'
 import { Icon } from '@iconify/react'
-import { ADMIN_EMAIL } from '@/lib/admin-email'
+import { useSession } from 'next-auth/react'
 import { Card } from '../ui'
 import AdminLayout from '../AdminLayout'
 
 function PasswordView() {
+  const adminEmail = useSession().data?.user?.email ?? ''
   const [f, setF] = useState({ current: '', next: '', confirm: '' })
   const [show, setShow] = useState(false)
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
@@ -70,7 +71,7 @@ function PasswordView() {
             </li>
           ))}
         </ul>
-        <p className="mt-5 border-t border-ink/8 pt-4 text-[12px] leading-relaxed text-ink/50">Sign-in email stays <span className="text-ink">{ADMIN_EMAIL}</span>. The password is stored securely (hashed) in the database.</p>
+        <p className="mt-5 border-t border-ink/8 pt-4 text-[12px] leading-relaxed text-ink/50">Sign-in email stays <span className="text-ink">{adminEmail}</span>. The password is stored securely (hashed) in the database.</p>
       </Card>
     </div>
   )

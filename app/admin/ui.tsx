@@ -3,8 +3,32 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Icon } from '@iconify/react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { ORDER_STATUSES, type Order, type OrderStatus } from '@/lib/order-types'
+import { ORDER_STATUSES, publicImageSrc, type Order, type OrderStatus } from '@/lib/order-types'
+import { allProducts } from '@/lib/products'
 import { deleteOrder, ordersQueryKey, updateOrder } from '@/lib/orders-client'
+
+/** Current catalog image for an order line (handles variant titles like "Hair Growth Oil (100 ml)"). */
+function catalogImage(title: string) {
+  const p = allProducts.find((x) => x.title === title || title.startsWith(`${x.title} (`))
+  return p ? publicImageSrc(p.img) : null
+}
+
+/** Order item thumbnail: stored image, then current catalog image, then a neutral placeholder. Never shows a broken image. */
+function ItemThumb({ src, title, className }: { src?: string; title: string; className: string }) {
+  const candidates = [src?.trim() ? publicImageSrc(src) : null, catalogImage(title)].filter(
+    (v, i, a): v is string => Boolean(v) && a.indexOf(v) === i,
+  )
+  const [idx, setIdx] = useState(0)
+  const current = candidates[idx]
+  if (!current) {
+    return (
+      <span className={`${className} grid place-items-center text-ink/35`} title={title}>
+        <Icon icon="solar:gallery-linear" width="55%" />
+      </span>
+    )
+  }
+  return <img src={current} alt={title} title={title} loading="lazy" onError={() => setIdx((n) => n + 1)} className={`${className} object-cover`} />
+}
 
 /** Admin order mutations that keep the cached order list in sync with MongoDB. */
 export function useOrderActions() {
@@ -286,7 +310,7 @@ export function OrderDrawer({ order, onClose }: { order: Order | null; onClose: 
                 <ul className="mt-3 divide-y divide-ink/8">
                   {o.items.map((i) => (
                     <li key={i.title} className="flex items-center gap-3 py-3">
-                      <img src={i.img} alt="" className="size-12 rounded-lg bg-cream object-cover" />
+                      <ItemThumb src={i.img} title={i.title} className="size-12 shrink-0 rounded-lg bg-cream" />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-[13px] font-medium text-ink">{i.title}</p>
                         <p className="text-[12px] text-ink/55">{inr(i.price)} × {i.qty}</p>
@@ -373,7 +397,7 @@ export function OrdersTable({ orders, openOrder, compact, selected, setSelected 
               <td className="py-3.5 text-ink/70">{fmtDate(o.date)}<span className="block text-[11px] text-ink/45">{fmtTime(o.date)}</span></td>
               <td className="py-3.5">
                 <div className="flex -space-x-2">
-                  {o.items.slice(0, 3).map((i) => <img key={i.title} src={i.img} alt="" className="size-7 rounded-full border-2 border-white bg-cream object-cover" />)}
+                  {o.items.slice(0, 3).map((i) => <ItemThumb key={i.title} src={i.img} title={i.title} className="size-7 rounded-full border-2 border-white bg-cream" />)}
                   {o.items.length > 3 && <span className="grid size-7 place-items-center rounded-full border-2 border-white bg-cream text-[10px]">+{o.items.length - 3}</span>}
                 </div>
               </td>
@@ -388,3 +412,51 @@ export function OrdersTable({ orders, openOrder, compact, selected, setSelected 
   )
 }
 
+
+/** Compact page list: first, last, current ±1, with gaps collapsed into ellipses, e.g. 1 … 7 8 9 … 26 */
+function pageItems(cur: number, total: number): (number | 'gap')[] {
+  const keep = new Set([1, total, cur - 1, cur, cur + 1].filter((n) => n >= 1 && n <= total))
+  if (cur <= 3) [2, 3, 4].forEach((n) => n < total && keep.add(n))
+  if (cur >= total - 2) [total - 1, total - 2, total - 3].forEach((n) => n > 1 && keep.add(n))
+  const nums = [...keep].sort((a, b) => a - b)
+  const out: (number | 'gap')[] = []
+  nums.forEach((n, i) => {
+    if (i && n - nums[i - 1] === 2) out.push(n - 1)
+    else if (i && n - nums[i - 1] > 2) out.push('gap')
+    out.push(n)
+  })
+  return out
+}
+
+/** Admin pagination that stays tidy with hundreds of pages. */
+export function Pagination({ page, pages, onChange }: { page: number; pages: number; onChange: (n: number) => void }) {
+  if (pages <= 1) return null
+  const go = (n: number) => onChange(Math.min(pages, Math.max(1, n)))
+  const arrow = 'grid size-8 shrink-0 place-items-center rounded-full border border-ink/15 text-ink transition-colors hover:border-ink/40 hover:bg-cream disabled:pointer-events-none disabled:opacity-30'
+  return (
+    <nav aria-label="Pagination" className="flex items-center gap-1">
+      <button type="button" aria-label="First page" disabled={page === 1} onClick={() => go(1)} className={`${arrow} max-sm:hidden`}><Icon icon="solar:double-alt-arrow-left-linear" /></button>
+      <button type="button" aria-label="Previous page" disabled={page === 1} onClick={() => go(page - 1)} className={arrow}><Icon icon="solar:alt-arrow-left-linear" /></button>
+      <span className="px-2 text-[12px] tabular-nums text-ink/70 sm:hidden">Page <b className="font-semibold text-ink">{page}</b> of {pages}</span>
+      <div className="hidden items-center gap-1 sm:flex">
+        {pageItems(page, pages).map((n, i) =>
+          n === 'gap' ? (
+            <span key={`gap-${i}`} aria-hidden className="grid h-8 w-6 place-items-center text-ink/35">…</span>
+          ) : (
+            <button
+              key={n}
+              type="button"
+              onClick={() => go(n)}
+              aria-current={n === page ? 'page' : undefined}
+              className={`h-8 min-w-8 rounded-full px-2 text-[12px] tabular-nums transition-colors ${n === page ? 'bg-ink font-semibold text-white' : 'text-ink/75 hover:bg-cream hover:text-ink'}`}
+            >
+              {n}
+            </button>
+          ),
+        )}
+      </div>
+      <button type="button" aria-label="Next page" disabled={page === pages} onClick={() => go(page + 1)} className={arrow}><Icon icon="solar:alt-arrow-right-linear" /></button>
+      <button type="button" aria-label="Last page" disabled={page === pages} onClick={() => go(pages)} className={`${arrow} max-sm:hidden`}><Icon icon="solar:double-alt-arrow-right-linear" /></button>
+    </nav>
+  )
+}

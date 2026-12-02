@@ -6,7 +6,7 @@ import { AUTH_SECRET } from '@/lib/auth-secret'
 // Every /admin route requires a valid NextAuth admin session.
 export async function proxy(request: NextRequest) {
   const token = await getToken({ req: request, secret: AUTH_SECRET })
-  if (token?.email !== ADMIN_EMAIL) return NextResponse.redirect(new URL('/', request.url))
+  if (!ADMIN_EMAIL || token?.email !== ADMIN_EMAIL) return NextResponse.redirect(new URL('/', request.url))
   return NextResponse.next()
 }
 

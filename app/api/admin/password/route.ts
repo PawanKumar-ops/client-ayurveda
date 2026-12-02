@@ -5,7 +5,7 @@ import { ADMIN_EMAIL } from '@/lib/admin-email'
 
 export async function POST(request: Request) {
   const session = await getServerSession(authOptions)
-  if (session?.user?.email !== ADMIN_EMAIL) return Response.json({ error: 'Unauthorized' }, { status: 401 })
+  if (!ADMIN_EMAIL || session?.user?.email !== ADMIN_EMAIL) return Response.json({ error: 'Unauthorized' }, { status: 401 })
 
   const { current, next } = (await request.json()) as { current?: string; next?: string }
   if (typeof current !== 'string' || typeof next !== 'string' || next.length < 6) {

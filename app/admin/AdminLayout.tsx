@@ -4,12 +4,12 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { signOut, useSession } from 'next-auth/react'
 import { Icon } from '@iconify/react'
 import { useRouter } from 'next/navigation'
-import { ADMIN_EMAIL } from '@/lib/admin-email'
 import { useQuery } from '@tanstack/react-query'
 import { fetchMessages, messagesQueryKey } from '@/lib/messages-client'
 import type { Order } from '@/lib/order-types'
 import { fetchOrders, ordersQueryKey } from '@/lib/orders-client'
 import { type Tab, type Range, OrderDrawer, TAB_PATH } from './ui'
+import AdminLoader from './AdminLoader'
 
 const NAV: { id: Tab; label: string; icon: string }[] = [
   { id: 'overview', label: 'Overview', icon: 'solar:widget-5-linear' },
@@ -23,11 +23,13 @@ export default function AdminLayout({ tab, children }: { tab: Tab; children: (ct
   const router = useRouter()
   const { status } = useSession()
   useEffect(() => { if (status === 'unauthenticated') router.replace('/') }, [status, router])
-  return status === 'authenticated' ? <Dashboard tab={tab}>{children}</Dashboard> : null
+  if (status === 'authenticated') return <Dashboard tab={tab}>{children}</Dashboard>
+  return <AdminLoader fullScreen label={status === 'loading' ? 'Checking your session…' : 'Redirecting…'} />
 }
 
 function Dashboard({ tab, children }: { tab: Tab; children: (ctx: Ctx) => ReactNode }) {
   const router = useRouter()
+  const adminEmail = useSession().data?.user?.email ?? ''
   const ordersQuery = useQuery({ queryKey: ordersQueryKey, queryFn: fetchOrders, refetchInterval: 60_000 })
   const orders = ordersQuery.data ?? []
   const messagesQuery = useQuery({
@@ -75,7 +77,7 @@ function Dashboard({ tab, children }: { tab: Tab; children: (ctx: Ctx) => ReactN
           <button onClick={() => go('password')} className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] transition-colors ${tab === 'password' ? 'bg-white/10 text-white' : 'text-white/60 hover:bg-white/5 hover:text-white'}`}><Icon icon="solar:lock-password-linear" className="size-5" />Change password</button>
           <div className="mt-2 flex items-center gap-3 rounded-xl bg-white/5 px-3.5 py-3">
             <span className="grid size-8 place-items-center rounded-full bg-accent text-[12px] font-semibold text-footer">A</span>
-            <div className="min-w-0 flex-1 text-[12px]"><p className="text-white">Admin</p><p className="truncate text-white/45">{ADMIN_EMAIL}</p></div>
+            <div className="min-w-0 flex-1 text-[12px]"><p className="text-white">Admin</p><p className="truncate text-white/45">{adminEmail}</p></div>
             <button onClick={() => signOut({ callbackUrl: '/' })} title="Log out" aria-label="Log out" className="grid size-8 shrink-0 place-items-center rounded-full text-white/55 hover:bg-white/10 hover:text-white"><Icon icon="solar:logout-2-linear" className="size-[18px]" /></button>
           </div>
         </div>
@@ -123,7 +125,7 @@ function Dashboard({ tab, children }: { tab: Tab; children: (ctx: Ctx) => ReactN
               <button onClick={() => ordersQuery.refetch()} className="ml-auto underline">Retry</button>
             </p>
           )}
-          {ordersQuery.isPending ? <p className="py-16 text-center text-[13px] text-ink/55">Loading orders…</p> : children({ orders, messages, range, query, openOrder: (o) => setOpenId(o.id) })}
+          {tab === 'messages' && messagesQuery.isPending ? <AdminLoader label="Loading messages…" /> : tab !== 'password' && tab !== 'messages' && ordersQuery.isPending ? <AdminLoader label={tab === 'orders' ? 'Loading orders…' : 'Loading dashboard…'} /> : children({ orders, messages, range, query, openOrder: (o) => setOpenId(o.id) })}
         </main>
       </div>
 

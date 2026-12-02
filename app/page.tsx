@@ -9,34 +9,9 @@ import ProductCard from '@/components/ProductCard'
 import { allProducts } from '@/lib/products'
 
 const img = {
-  // BEST SELLERS
-  mysteryBox:
-    'https://india.indewild.com/cdn/shop/files/web_product_MSS_01.jpg?v=1766489292',
-
-  scentStories:
-    'https://india.indewild.com/cdn/shop/files/scentstories_01_364287d3-1757-4258-ac74-39a7a8ced82d.jpg?v=1787219732',
-
-  sleekBackSet:
-    'https://india.indewild.com/cdn/shop/files/sleekbackset_01.jpg?v=1787912368',
-
-  growRepairDuo:
-    'https://india.indewild.com/cdn/shop/files/ChampiBondRepairDuo_01.jpg?v=1759919687',
-
-  selfCareStaples:
-    'https://india.indewild.com/cdn/shop/files/champiessentials_01.jpg?v=1787217578',
-
-  champiHairOil:
-    'https://india.indewild.com/cdn/shop/files/web_product_CHAMPI_02_fa7177a2-41de-46f6-ab68-e530b67d964f.jpg?v=1766476168',
-
-  dewyLipTreatment:
-    'https://india.indewild.com/cdn/shop/files/og_lip_balm_01.jpg?v=1774419914',
-
-  champiSleekStick:
-    'https://india.indewild.com/cdn/shop/files/slickstick_01.jpg?v=1762254817',
-
   // GALLERY
   gallery1:
-    '3.jpeg',
+    '11.jpeg',
 
   gallery2:
     '23.jpeg',
@@ -50,58 +25,25 @@ const img = {
   gallery5:
     '14.jpeg',
 
-  // INGREDIENTS
-  tangerine:
-    'https://img.magnific.com/free-photo/top-view-tasty-juicy-tangerines-dark-background_140725-141003.jpg?t=st=1790670251~exp=1790673851~hmac=0c046515ec2b2095a69508231959eae8c114f62377b04658ab5077d6ae360ce1&w=1480',
-
-  jasmine:
-    'https://img.magnific.com/free-photo/bouquet-snowdrops-blurred-background_169016-30299.jpg?t=st=1790670329~exp=1790673929~hmac=e1b9d3bd854924ea73686773d16037f78b23242f36253788bed78c2aed0e8363&w=1480',
-
-  cedarwood:
-    'https://img.magnific.com/free-photo/top-close-view-pinecones-pine-branches-beige-shawl-dark-surface_140725-62647.jpg?t=st=1790670393~exp=1790673993~hmac=f82feecfa02cdddcc0d27e7809086b4983280bf03ed27d96bc4fa1123d9734ad&w=1480',
-
-  // PERFUME MISTS
-  solarSkin:
-    'https://india.indewild.com/cdn/shop/files/solarskin_01.jpg?v=1785915799',
-
-  afterHeat:
-    'https://india.indewild.com/cdn/shop/files/afterheat_01.jpg?v=1785916350',
-
-  solarAfter:
-    'https://india.indewild.com/cdn/shop/files/solar_after_01.jpg?v=1786341337',
-
   // CATEGORIES
   skinCare:
-    'https://img.magnific.com/free-photo/close-up-portrait-woman-with-hydrated-skin_23-2149432176.jpg?t=st=1790672522~exp=1790676122~hmac=3c9c8b2146c9aaa3cfb235b22b98eef7356ec2be0beb7d3090e2f9b7bc93d80f&w=1480',
+    'skinCare.jpg',
 
   hairCare:
-    'https://img.magnific.com/free-photo/young-man-applying-anti-dandruff-product_23-2149345780.jpg?t=st=1790672270~exp=1790675870~hmac=93a34202dd130143d2b318c8fbbe19d03e29fe677e69e62b503f418aaa1f9166&w=1480',
+    'hairCare.jpg',
 
   lipCare:
-    'https://img.magnific.com/free-photo/close-up-portrait-woman-with-hydrated-skin_23-2149432230.jpg?t=st=1790672446~exp=1790676046~hmac=a7c93ea18b76d961f514e79ad92d570533b3b978cd50ba00f6048bac6dd5863c&w=1480',
+    'lipCare.jpg',
 
   // OTHER BANNERS
   ritualBanner:
-    'https://img.magnific.com/free-photo/wooden-spoons-with-plants-top-view_23-2149339713.jpg?t=st=1790670038~exp=1790673638~hmac=9ee14bc009404c65c74d760507990c0fe97c75f3e71ee495b092bdb7f9c46d41&w=1480',
+    'ritualBanner.jpg',
 
   perfumeMistsBanner:
-    'https://img.magnific.com/free-photo/high-angle-tea-set-up-with-lime-mint_23-2148750225.jpg?t=st=1790671049~exp=1790674649~hmac=685a16e6bc7b7b86d6546c246426b6947aab093a35f9a26678f884818e148b59&w=1480',
+    'perfumeMistsBanner.jpg',
 
   summerMists:
-    'https://img.magnific.com/free-photo/aromatic-oil-diffuser-bottle-spa-product_53876-134407.jpg?t=st=1790672802~exp=1790676402~hmac=e7fa771c57f4e27076b7fcb52a2dc29f108376cdbf05618d97b7179b6d3f1c2b&w=1480',
-
-  beforeAfter:
-    'https://img.magnific.com/free-photo/we-are-always-good-mood_329181-8497.jpg?t=st=1790673147~exp=1790676747~hmac=b253adde650c332fcb55296de8375b84e8db062d7eee6cf5d14c47a9aa6680f4&w=1480',
-
-  // PRESS
-  vogue:
-    'https://india.indewild.com/cdn/shop/files/2560px-VOGUE_LOGO_1.png?v=1727777152',
-
-  forbes:
-    'https://india.indewild.com/cdn/shop/files/forbes-lisa-barnett-founder-consumer-brands-entrepreneur-24_1.png?v=1727777198',
-
-  popsugar:
-    'https://india.indewild.com/cdn/shop/files/PS23_POPSUGAR_LOGO_BLACK_1.png?v=1727777257',
+    'ritual-hands.png',
 }
 
 /* ---------------------------------- data ---------------------------------- */
@@ -116,16 +58,16 @@ const galleryImages = [
 
 const wellnessHighlights = [
   {
-    name: 'Tangerine',
-    img: img.tangerine,
+    name: 'Milk',
+    img: '/ingredient-milk.jpg',
   },
   {
-    name: 'Jasmine',
-    img: img.jasmine,
+    name: 'Aloe Vera',
+    img: '/ingredient-aloe-vera.jpg',
   },
   {
-    name: 'Cedarwood',
-    img: img.cedarwood,
+    name: 'Honey',
+    img: '/ingredient-honey.jpg',
   },
 ]
 
@@ -456,7 +398,10 @@ function HandmadeSection() {
 }
 
 export default function App() {
-  const [moodTab, setMoodTab] = useState<'HAIR CARE' | 'LIP CARE'>('HAIR CARE')
+  const ritualPicks = ['glow-oxygluta-anti-acne-kit', 'yubhi-ayurveda-kumkumadi-facial-kit', 'yubhi-ayurveda-pimple-care-kit']
+    .map((slug) => allProducts.find((p) => p.slug === slug))
+    .filter((p): p is (typeof allProducts)[number] => Boolean(p))
+  const [moodTab, setMoodTab] = useState<'SIGNATURE KITS' | 'HANDMADE'>('SIGNATURE KITS')
 
 
   return (
@@ -555,7 +500,12 @@ export default function App() {
               Lightweight, non-drying formula, made with naturally derived ingredients, perfect for everyday use.
             </p>
             <div>
-              <YellowButton>Don&apos;t Mist This</YellowButton>
+              <a
+                href="/shop"
+                className="inline-flex items-center justify-center rounded-full bg-green px-8 py-3 text-[11px] font-semibold uppercase tracking-[0.15em] text-white transition-all duration-200 hover:bg-green-dark"
+              >
+                Explore Natural Care
+              </a>
             </div>
           </div>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
@@ -665,11 +615,11 @@ export default function App() {
         <div className="mx-auto max-w-[1500px]">
           <div className="mb-8 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <h2 className="font-serif-display text-3xl font-light md:text-[40px]">Mist for every mood</h2>
-              <p className="mt-2 text-[14px] text-ink/60">Natural &amp; non-drying, perfect for everyday.</p>
+              <h2 className="font-serif-display text-3xl font-light md:text-[40px]">Rituals for every routine</h2>
+              <p className="mt-2 text-[14px] text-ink/60">Complete kits from Glow Oxygluta and Yubhi Ayurveda, plus our small-batch handmade care.</p>
             </div>
             <div className="flex gap-6">
-              {(['HAIR CARE', 'LIP CARE'] as const).map((t) => (
+              {(['SIGNATURE KITS', 'HANDMADE'] as const).map((t) => (
                 <button
                   key={t}
                   onClick={() => setMoodTab(t)}
@@ -683,17 +633,17 @@ export default function App() {
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-4 md:gap-6">
-            <a href="#" className="group relative overflow-hidden rounded-2xl md:row-span-1">
+            <a href="/shop?q=kit" className="group relative overflow-hidden rounded-2xl md:row-span-1">
               <img
                 src={img.summerMists}
-                alt="Discover your scent"
+                alt="Ayurvedic self-care ritual with fresh herbs and petals"
                 className="h-full sm:min-h-[517px] min-h-[320px] w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <span className="absolute bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">
-                Discover your scent
+                Discover your ritual
               </span>
             </a>
-            {allProducts.slice(0, 3).map((p) => (
+            {ritualPicks.map((p) => (
               <ProductCard key={p.title} p={p} />
             ))}
           </div>

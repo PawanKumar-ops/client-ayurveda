@@ -30,6 +30,10 @@ export async function getAdmin() {
 }
 
 export async function verifyAdmin(email: string, password: string) {
+  if (!ADMIN_EMAIL) {
+    console.error('Admin sign-in disabled: ADMIN_PANEL_EMAIL is not configured')
+    return false
+  }
   if (email.trim().toLowerCase() !== ADMIN_EMAIL) return false
   const admin = await getAdmin()
   return bcrypt.compare(password, admin.passwordHash)

@@ -2,9 +2,8 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { Icon } from '@iconify/react'
-import { pageRange } from '@/lib/pagination'
 import { ORDER_STATUSES, type Order, type OrderStatus } from '@/lib/order-types'
-import { fmtDate, download, Card, OrdersTable, useOrderActions } from '../ui'
+import { fmtDate, download, Card, OrdersTable, Pagination, useOrderActions } from '../ui'
 import AdminLayout from '../AdminLayout'
 
 function OrdersView({ orders, openOrder, query }: { orders: Order[]; openOrder: (o: Order) => void; query: string }) {
@@ -22,6 +21,7 @@ function OrdersView({ orders, openOrder, query }: { orders: Order[]; openOrder: 
   }, [orders, status, sort, query])
   useEffect(() => setPage(1), [status, sort, query])
   const pages = Math.max(1, Math.ceil(list.length / PER))
+  useEffect(() => { if (page > pages) setPage(pages) }, [page, pages])
   const shown = list.slice((page - 1) * PER, page * PER)
   const exportCsv = (rows: Order[]) =>
     download(`orders-${new Date().toISOString().slice(0, 10)}.csv`, [
@@ -66,14 +66,8 @@ function OrdersView({ orders, openOrder, query }: { orders: Order[]; openOrder: 
       </div>
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-[12px] text-ink/60">
-        <span>Showing {list.length ? (page - 1) * PER + 1 : 0}–{Math.min(page * PER, list.length)} of {list.length}</span>
-        <div className="flex items-center gap-1">
-          <button disabled={page === 1} onClick={() => setPage(page - 1)} className="grid size-8 place-items-center rounded-full border border-ink/15 disabled:opacity-30"><Icon icon="solar:alt-arrow-left-linear" /></button>
-          {pageRange(page, pages).map((n) => (
-            <button key={n} onClick={() => setPage(n)} className={`size-8 rounded-full ${n === page ? 'bg-ink text-white' : 'hover:bg-cream'}`}>{n}</button>
-          ))}
-          <button disabled={page === pages} onClick={() => setPage(page + 1)} className="grid size-8 place-items-center rounded-full border border-ink/15 disabled:opacity-30"><Icon icon="solar:alt-arrow-right-linear" /></button>
-        </div>
+        <span className="tabular-nums">Showing {list.length ? (page - 1) * PER + 1 : 0}–{Math.min(page * PER, list.length)} of {list.length}</span>
+        <Pagination page={Math.min(page, pages)} pages={pages} onChange={setPage} />
       </div>
     </Card>
   )
