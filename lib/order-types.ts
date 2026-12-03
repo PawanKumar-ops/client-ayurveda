@@ -5,7 +5,10 @@ export type OrderItem = { title: string; img: string; price: number; qty: number
 
 export const publicImageSrc = (src: string) => {
   const value = src.trim()
-  return value.startsWith('/') || /^https?:\/\//i.test(value) ? value : `/${value}`
+  if (/^https?:\/\//i.test(value)) return value
+
+  const filename = value.split(/[\\/]/).pop()?.trim()
+  return filename ? `https://res.cloudinary.com/g4d4xft3/image/upload/${filename}` : ''
 }
 
 /** Public order shape shared by the API, admin console and tracking page. `id` is the tracking ID. */

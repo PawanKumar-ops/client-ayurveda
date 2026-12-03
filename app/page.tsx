@@ -11,39 +11,39 @@ import { allProducts } from '@/lib/products'
 const img = {
   // GALLERY
   gallery1:
-    '11.jpeg',
+    'https://res.cloudinary.com/g4d4xft3/image/upload/v1796300191/11.jpg',
 
   gallery2:
-    '23.jpeg',
+    'https://res.cloudinary.com/g4d4xft3/image/upload/v1796300194/23.jpg',
 
   gallery3:
-    '15.jpeg',
+    'https://res.cloudinary.com/g4d4xft3/image/upload/v1796300192/15.jpg',
 
   gallery4:
-    '13.jpeg',
+    'https://res.cloudinary.com/g4d4xft3/image/upload/v1796300191/13.jpg',
 
   gallery5:
-    '14.jpeg',
+    'https://res.cloudinary.com/g4d4xft3/image/upload/v1796300191/14.jpg',
 
   // CATEGORIES
   skinCare:
-    'skinCare.jpg',
+    'https://res.cloudinary.com/g4d4xft3/image/upload/v1796300231/skinCare.jpg',
 
   hairCare:
-    'hairCare.jpg',
+    'https://res.cloudinary.com/g4d4xft3/image/upload/v1796300227/hairCare.jpg',
 
   lipCare:
-    'lipCare.jpg',
+    'https://res.cloudinary.com/g4d4xft3/image/upload/v1796300229/lipCare.jpg',
 
   // OTHER BANNERS
   ritualBanner:
-    'ritualBanner.jpg',
+    'https://res.cloudinary.com/g4d4xft3/image/upload/v1796300232/ritualBanner.jpg',
 
   perfumeMistsBanner:
-    'perfumeMistsBanner.jpg',
+    'https://res.cloudinary.com/g4d4xft3/image/upload/v1796300230/perfumeMistsBanner.jpg',
 
   summerMists:
-    'ritual-hands.png',
+    'https://res.cloudinary.com/g4d4xft3/image/upload/v1796300232/ritual-hands.png',
 }
 
 /* ---------------------------------- data ---------------------------------- */
@@ -59,15 +59,15 @@ const galleryImages = [
 const wellnessHighlights = [
   {
     name: 'Milk',
-    img: '/ingredient-milk.jpg',
+    img: 'https://res.cloudinary.com/g4d4xft3/image/upload/v1796300229/ingredient-milk.jpg',
   },
   {
     name: 'Aloe Vera',
-    img: '/ingredient-aloe-vera.jpg',
+    img: 'https://res.cloudinary.com/g4d4xft3/image/upload/v1796300228/ingredient-aloe-vera.jpg',
   },
   {
     name: 'Honey',
-    img: '/ingredient-honey.jpg',
+    img: 'https://res.cloudinary.com/g4d4xft3/image/upload/v1796300230/ingredient-honey.jpg',
   },
 ]
 
@@ -412,7 +412,7 @@ export default function App() {
       {/* hero */}
       <section className="relative w-full overflow-hidden bg-cream">
         <img
-          src="/hero-banner.png"
+          src="https://res.cloudinary.com/g4d4xft3/image/upload/v1796300228/hero-banner.png"
           alt="Yubhi Ayurveda — Glow Oxygluta and Yubhi Ayurveda products"
           className="block h-[420px] w-full object-cover object-center md:h-[500px] lg:h-[560px]"
         />

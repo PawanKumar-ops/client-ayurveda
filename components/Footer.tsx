@@ -58,7 +58,7 @@ export default function Footer() {
               aria-label="Yubhi Ayurveda home"
               className="group relative inline-flex rounded-[28px] bg-gradient-to-b from-cream-soft to-cream p-4 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.6)] ring-1 ring-white/40 transition-transform duration-500 hover:-translate-y-1"
             >
-              <img src="/logo.png" alt="Yubhi Ayurveda" className="h-28 w-auto md:h-32" />
+              <img src="https://res.cloudinary.com/g4d4xft3/image/upload/v1796300230/logo.png" alt="Yubhi Ayurveda" className="h-28 w-auto md:h-32" />
             </a>
             <p className="mt-6 max-w-sm text-[14px] leading-relaxed text-cream/70">
               Simplified Ayurveda, advanced biochemistry. Thoughtful skin, hair and wellness rituals delivered across India.
