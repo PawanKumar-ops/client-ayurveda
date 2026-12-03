@@ -2,8 +2,8 @@
 
 import { Icon } from '@iconify/react'
 
-const PHONE = '9876543210'
-const EMAIL = 'abc@gmail.com'
+const PHONE = '8397082020'
+const EMAIL = 'nishamalik@yubhiayurveda.com'
 
 type FooterLink = { label: string; href: string; external?: boolean }
 

@@ -12,8 +12,9 @@ let taps = 0
 let tapTimer: ReturnType<typeof setTimeout> | undefined
 
 const announcements = [
-  "FREE Scent Sleeve Charm With Every Mist",
-  "Meet Your New Signature Scents: Solar Skin & After Heat",
+  "Simplified Ayurveda, Advanced Biochemistry",
+  "Rooted in Ayurveda, Made for Everyday Rituals",
+  "Nature’s Wisdom for Skin, Hair & Wellness",
 ]
 
 const topNav = ["HOME", "SHOP","TRACK ORDER", "CONTACT"]

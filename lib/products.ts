@@ -1294,11 +1294,11 @@ export const findProduct = (slug: string) =>
 export const lifestyleShots = [
   {
     label: 'The Reset',
-    img: 'https://img.magnific.com/free-photo/young-man-applying-anti-dandruff-product_23-2149345780.jpg?w=1480',
+    img: 'lifestyleShots.jpg',
   },
   {
     label: 'A Deep Cleanse',
-    img: 'https://img.magnific.com/free-photo/wooden-spoons-with-plants-top-view_23-2149339713.jpg?w=1480',
+    img: 'lifestyleShots2.jpg',
   },
 ]
 

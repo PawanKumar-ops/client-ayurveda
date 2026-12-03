@@ -11,21 +11,21 @@ import { lifestyleShots } from '@/lib/products'
 const TOPICS = ['Order & delivery', 'Returns', 'Product advice', 'Wholesale', 'Press', 'Other']
 
 const CHANNELS = [
-  { icon: 'solar:letter-linear', label: 'Write to us', value: 'care@yubhiayurveda.com', href: 'mailto:care@indewild.com', note: 'Replies within 24 hours' },
-  { icon: 'solar:phone-linear', label: 'Call us', value: '+91 80 4718 2200', href: 'tel:+918047182200', note: 'Mon – Sat, 10am – 7pm IST' },
-  { icon: 'ic:baseline-whatsapp', label: 'WhatsApp', value: '+91 98450 12345', href: 'https://wa.me/919845012345', note: 'Quickest for order updates' },
+  { icon: 'solar:letter-linear', label: 'Write to us', value: 'nishamalik@yubhiayurveda.com', href: 'mailto:nishamalik@yubhiayurveda.com', note: 'Replies within 24 hours' },
+  { icon: 'solar:phone-linear', label: 'Call us', value: '+91 83970 82020', href: 'tel:+918397082020', note: 'Mon – Sat, 10am – 7pm IST' },
+  { icon: 'ic:baseline-whatsapp', label: 'WhatsApp', value: '+91 83970 82020', href: 'https://wa.me/918397082020', note: 'Quickest for order updates' },
 ]
 
-const STORES = [
-  { city: 'Mumbai', name: 'Bandra West', addr: '24 Pali Hill Road, Bandra West, Mumbai 400050', hours: 'Daily, 11am – 9pm' },
-  { city: 'Bengaluru', name: 'Indiranagar', addr: '100 Feet Road, HAL 2nd Stage, Bengaluru 560038', hours: 'Daily, 11am – 9pm' },
-]
+const STORE = { city: 'Mumbai', name: 'Yubhi Ayurveda Store', addr: '24 Pali Hill Road, Bandra West, Mumbai 400050', hours: 'Mon – Sat, 11am – 8pm' }
 
 const FAQS = [
-  { q: 'Where is my order?', a: 'Once dispatched, you will receive a tracking link over SMS and email. Standard orders arrive in 4–6 business days, express in 1–2.' },
-  { q: 'Do you offer Cash on Delivery?', a: 'Yes — every order across India is Cash on Delivery, with no additional fee. You can pay in cash or UPI at the door.' },
-  { q: 'What is your return policy?', a: 'Unopened products can be returned within 7 days of delivery. If something arrived damaged, write to us with a photo and we will replace it.' },
-  { q: 'Are your products safe for sensitive skin?', a: 'Our formulas are rooted in Ayurveda, free of parabens and sulphates, and dermatologically tested. Patch testing is always recommended.' },
+  { q: 'How do I track my order?', a: 'Open the Track Order page and enter the tracking ID from your confirmation email along with the email or phone number used at checkout. You will see the latest status of your order.' },
+  { q: 'Which payment methods do you accept?', a: 'All orders are Cash on Delivery across India, so you pay only when your order arrives.' },
+  { q: 'How much does shipping cost?', a: 'Shipping is free on orders of ₹999 and above. A flat ₹199 shipping fee applies to smaller orders.' },
+  { q: 'Can I cancel my order?', a: 'Yes. While your order is still Pending or Confirmed, you can cancel it from the Track Order page. Once it has shipped, please contact us and we will help.' },
+  { q: 'I did not receive a confirmation email. What should I do?', a: 'Please check your spam or promotions folder first. If it is not there, send us a message with your name and phone number and we will share your order details.' },
+  { q: 'Do I need an account to place an order?', a: 'No. You can check out as a guest using just your name, phone number, email and delivery address.' },
+  { q: 'Are your products suitable for my skin or hair type?', a: 'Each product page lists its ingredients, benefits and how to use it. We always recommend a patch test before first use, and if you have a specific concern, write to us for product advice.' },
 ]
 
 type Form = { name: string; email: string; phone: string; order: string; message: string }
@@ -159,7 +159,7 @@ export default function ContactPage() {
             <img src={lifestyleShots[0].img} alt="" className="absolute inset-0 size-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-10 text-white">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-white/70">The indē wild promise</p>
+              <p className="text-[11px] uppercase tracking-[0.18em] text-white/70">The yubhi ayurveda promise</p>
               <p className="font-serif-display mt-3 text-[30px] italic leading-tight">Rooted in Ayurveda, answered by real people.</p>
             </div>
           </div>
@@ -230,29 +230,34 @@ export default function ContactPage() {
           </div>
         </section>
 
-        {/* stores */}
+        {/* store */}
         <section className="border-t border-ink/10 py-14 md:py-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="font-serif-display text-[30px] text-ink md:text-[40px]">Visit our stores</h2>
+            <h2 className="font-serif-display text-[30px] text-ink md:text-[40px]">Visit our store</h2>
             <p className="text-[14px] text-ink/60">Try every ritual in person, with a consultation on us.</p>
           </div>
           <div className="mt-8 grid gap-[3px] md:grid-cols-2">
-            {STORES.map((s) => (
-              <div key={s.name} className="flex flex-col bg-cream-soft p-6 md:p-8">
-                <span className="text-[11px] uppercase tracking-[0.18em] text-accent">{s.city}</span>
-                <h3 className="font-serif-display mt-2 text-[24px] text-ink">{s.name}</h3>
-                <p className="mt-3 flex gap-2 text-[14px] text-ink/75"><Icon icon="solar:map-point-linear" className="mt-0.5 size-4 shrink-0" />{s.addr}</p>
-                <p className="mt-2 flex gap-2 text-[14px] text-ink/75"><Icon icon="solar:clock-circle-linear" className="mt-0.5 size-4 shrink-0" />{s.hours}</p>
-                <a
-                  href={`https://maps.google.com/?q=${encodeURIComponent(s.addr)}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-6 inline-flex w-fit items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-ink underline underline-offset-4 hover:text-green"
-                >
-                  Get directions <Icon icon="solar:arrow-right-up-linear" className="size-4" />
-                </a>
-              </div>
-            ))}
+            <div className="flex flex-col bg-cream-soft p-6 md:p-10">
+              <span className="text-[11px] uppercase tracking-[0.18em] text-accent">{STORE.city}</span>
+              <h3 className="font-serif-display mt-2 text-[24px] text-ink md:text-[28px]">{STORE.name}</h3>
+              <p className="mt-3 flex gap-2 text-[14px] text-ink/75"><Icon icon="solar:map-point-linear" className="mt-0.5 size-4 shrink-0" />{STORE.addr}</p>
+              <p className="mt-2 flex gap-2 text-[14px] text-ink/75"><Icon icon="solar:clock-circle-linear" className="mt-0.5 size-4 shrink-0" />{STORE.hours}</p>
+              <a
+                href={`https://maps.google.com/?q=${encodeURIComponent(STORE.addr)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-6 inline-flex w-fit items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-ink underline underline-offset-4 hover:text-green md:mt-auto md:pt-6"
+              >
+                Get directions <Icon icon="solar:arrow-right-up-linear" className="size-4" />
+              </a>
+            </div>
+            <iframe
+              title={`Map of ${STORE.name}`}
+              src={`https://maps.google.com/maps?q=${encodeURIComponent(STORE.addr)}&z=15&output=embed`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="h-[260px] w-full border-0 bg-cream-soft grayscale-[30%] md:h-full md:min-h-[300px]"
+            />
           </div>
         </section>
 
