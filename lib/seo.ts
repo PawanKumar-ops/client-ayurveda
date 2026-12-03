@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { allProducts, type Product } from '@/lib/products'
 
 /** Public origin used for canonical URLs, sitemap and structured data. Set NEXT_PUBLIC_SITE_URL in production. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || 'http://localhost:3000').replace(/\/$/, '')
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || 'https://yubhiayurveda.com').replace(/\/$/, '')
 export const SITE_NAME = 'Yubhi Ayurveda'
 export const SITE_DESCRIPTION =
   'Shop authentic Ayurvedic skin care, hair care and wellness products from Yubhi Ayurveda. Natural ingredients, free shipping over ₹999 and Cash on Delivery across India.'
