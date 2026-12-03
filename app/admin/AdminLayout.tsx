@@ -43,7 +43,6 @@ function Dashboard({ tab, children }: { tab: Tab; children: (ctx: Ctx) => ReactN
   const [openId, setOpenId] = useState<string | null>(null)
   const [nav, setNav] = useState(false)
 
-  useEffect(() => { document.title = 'Admin — yubhi ayurveda' }, [])
   
   const openOrder = orders.find((o) => o.id === openId) ?? null
   const unread = messages.filter((m) => !m.read && !m.archived).length

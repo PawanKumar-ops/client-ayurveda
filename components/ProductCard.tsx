@@ -4,17 +4,19 @@
 import { useRouter } from 'next/navigation'
 import { useCart } from '@/components/CartDrawer'
 import { type Product } from '@/lib/products'
+import { productPath } from '@/lib/seo'
 
 export default function ProductCard({ p, returnTo }: { p: Product; returnTo?: string }) {
   const router = useRouter()
   const { add } = useCart()
 
   // Use the explicit slug so product URLs remain consistent.
-  const href = `/product?slug=${encodeURIComponent(p.slug)}${returnTo ? `&from=${encodeURIComponent(returnTo)}` : ''}`
+  const href = productPath(p)
+  const navHref = returnTo ? `${href}?from=${encodeURIComponent(returnTo)}` : href
 
   const open = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault()
-    router.push(href)
+    router.push(navHref)
   }
 
   const addToCart = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -56,7 +58,7 @@ export default function ProductCard({ p, returnTo }: { p: Product; returnTo?: st
         <a href={href} onClick={open} aria-label={p.title}>
           <img
             src={p.img}
-            alt={p.title}
+            alt={`${p.title}${p.size ? ` ${p.size}` : ''} – ${p.category}`}
             loading="lazy"
             className="aspect-square w-full bg-white object-contain transition-transform duration-700 group-hover:scale-[1.03]"
           />

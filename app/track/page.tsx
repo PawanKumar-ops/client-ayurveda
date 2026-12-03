@@ -55,7 +55,6 @@ export default function TrackPage() {
   }, [])
   /* eslint-enable react-hooks/set-state-in-effect */
   const [copied, setCopied] = useState(false)
-  useEffect(() => { document.title = 'Track your order — yubhi ayurveda' }, [])
 
   const lookup = async (e: React.FormEvent) => {
     e.preventDefault()

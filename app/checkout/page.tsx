@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { Icon } from '@iconify/react'
 import { useRouter } from 'next/navigation'
 import Header from '@/components/Header'
@@ -210,10 +210,6 @@ export default function CheckoutPage() {
   const [placeError, setPlaceError] = useState('')
   const [order, setOrder] = useState<null | { id: string; items: CartItem[]; totals: Totals; addr: Addr; count: number; emailSent: boolean }>(null)
   const [summaryOpen, setSummaryOpen] = useState(false)
-
-  useEffect(() => {
-    document.title = 'Checkout — indē wild'
-  }, [])
 
   const set = (k: keyof Addr) => (v: string) => {
     const next = { ...addr, [k]: v }

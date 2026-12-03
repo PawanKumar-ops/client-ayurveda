@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { allProducts } from '@/lib/products'
+import { productPath } from '@/lib/seo'
 
 const KEYWORDS = [
   'heroes', 'heat hair', 'hair oil', 'hair mask', 'hair serum', 'scalp serum', 'shampoo', 'conditioner',
@@ -139,8 +140,8 @@ export default function SearchPopdown({ open, onClose }: { open: boolean; onClos
                             key={p.title}
                             role="option"
                             aria-selected={false}
-                            href={`/product?slug=${p.slug}`}
-                            onClick={(e) => { e.preventDefault(); go(`/product?slug=${p.slug}`) }}
+                            href={productPath(p)}
+                            onClick={(e) => { e.preventDefault(); go(productPath(p)) }}
                             className="group block max-w-[225px]"
                           >
                             <div className="aspect-square overflow-hidden rounded-[10px] bg-cream-soft">

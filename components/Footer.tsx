@@ -12,12 +12,12 @@ const columns: { title: string; links: FooterLink[] }[] = [
     title: 'Shop',
     links: [
       { label: 'All Products', href: '/shop' },
-      { label: 'Hair Care', href: '/shop?q=hair' },
-      { label: 'Skin Care', href: '/shop?q=skin' },
-      { label: 'Face & Body Wash', href: '/shop?q=wash' },
-      { label: 'Sun Care', href: '/shop?q=sunscreen' },
-      { label: 'Facial Kits', href: '/shop?q=facial kit' },
-      { label: 'Wellness', href: '/shop?q=wellness' },
+      { label: 'Hair Care', href: '/shop/category/hair-care' },
+      { label: 'Skin Care', href: '/shop/category/skin-care' },
+      { label: 'Face & Body Wash', href: '/shop/category/face-wash' },
+      { label: 'Sun Care', href: '/shop/category/sun-care' },
+      { label: 'Facial Kits', href: '/shop/category/facial-kits' },
+      { label: 'Wellness', href: '/shop/category/health-and-wellness' },
     ],
   },
   {

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Icon } from '@iconify/react'
 import { useRouter } from 'next/navigation'
 import Header from '@/components/Header'
@@ -76,10 +76,6 @@ export default function ContactPage() {
   const [sending, setSending] = useState(false)
   const [sent, setSent] = useState(false)
   const [faq, setFaq] = useState<number | null>(0)
-
-  useEffect(() => {
-    document.title = 'Contact — yubhi ayurveda'
-  }, [])
 
   const set = (k: keyof Form) => (v: string) => {
     const next = { ...form, [k]: v }
